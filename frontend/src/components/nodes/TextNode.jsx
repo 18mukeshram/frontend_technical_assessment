@@ -6,7 +6,6 @@ export default function TextNode({ id, data }) {
   const [text, setText] = useState(data?.text || "{{input}}");
   const textareaRef = useRef(null);
   const variables = extractVariables(text);
-  console.log("TextNode variables:", variables);
 
   // Auto-resize textarea
   useEffect(() => {
@@ -15,8 +14,17 @@ export default function TextNode({ id, data }) {
     textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
   }, [text]);
 
+  const inputHandles = variables.map((variable, index) => ({
+    id: `${id}-${variable}`,
+    top: `${((index + 1) / (variables.length + 1)) * 100}%`,
+  }));
+
   return (
-    <BaseNode title="Text" outputs={[{ id: `${id}-output`, top: "50%" }]}>
+    <BaseNode
+      title="Text"
+      inputs={inputHandles}
+      outputs={[{ id: `${id}-output`, top: "50%" }]}
+    >
       <label className="node-label">
         Text
         <textarea
