@@ -8,6 +8,11 @@ import NewInputNode from "./components/nodes/InputNode";
 import NewOutputNode from "./components/nodes/OutputNode";
 import NewLLMNode from "./components/nodes/LLMNode";
 import NewTextNode from "./components/nodes/TextNode";
+import PromptTemplateNode from "./components/nodes/PromptTemplateNode";
+import ConcatNode from "./components/nodes/ConcatNode";
+import ConditionNode from "./components/nodes/ConditionNode";
+import JSONParserNode from "./components/nodes/JSONParserNode";
+import DelayNode from "./components/nodes/DelayNode";
 
 import { useStore } from "./store";
 import { shallow } from "zustand/shallow";
@@ -25,6 +30,11 @@ const nodeTypes = {
   llm: NewLLMNode,
   customOutput: NewOutputNode,
   text: NewTextNode,
+  promptTemplate: PromptTemplateNode,
+  concat: ConcatNode,
+  condition: ConditionNode,
+  jsonParser: JSONParserNode,
+  delay: DelayNode,
 };
 
 const selector = (state) => ({
