@@ -16,3 +16,14 @@
       sans-serif;
   }
 }
+
+@layer components {
+  .node-input {
+    @apply w-full rounded-md border border-slate-300 bg-white px-2 py-1 text-sm text-slate-700
+           focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-300;
+  }
+
+  .node-label {
+    @apply flex flex-col gap-1 text-xs font-medium text-slate-600;
+  }
+}

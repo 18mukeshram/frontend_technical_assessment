@@ -10,9 +10,10 @@ export default function OutputNode({ id, data }) {
   return (
     <BaseNode title="Output" inputs={[{ id: `${id}-value`, top: "50%" }]}>
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-        <label>
+        <label className="node-label">
           Name
           <input
+            className="node-input"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
