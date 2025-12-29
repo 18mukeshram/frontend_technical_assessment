@@ -7,20 +7,14 @@ export default function BaseNode({
   outputs = [],
 }) {
   return (
-    <div
-      style={{
-        width: 220,
-        border: "1px solid #000",
-        borderRadius: 6,
-        padding: 8,
-        background: "#fff",
-      }}
-    >
+    <div className="relative w-[220px] rounded-lg border border-slate-200 bg-white shadow-sm">
       {/* Header */}
-      <div style={{ fontWeight: "bold", marginBottom: 8 }}>{title}</div>
+      <div className="rounded-t-lg border-b border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700">
+        {title}
+      </div>
 
       {/* Body */}
-      <div>{children}</div>
+      <div className="px-3 py-2 text-sm text-slate-700">{children}</div>
 
       {/* Input Handles */}
       {inputs.map((handle) => (
@@ -29,6 +23,7 @@ export default function BaseNode({
           type="target"
           position={Position.Left}
           id={handle.id}
+          className="!bg-slate-400"
           style={{ top: handle.top }}
         />
       ))}
@@ -40,6 +35,7 @@ export default function BaseNode({
           type="source"
           position={Position.Right}
           id={handle.id}
+          className="!bg-slate-400"
           style={{ top: handle.top }}
         />
       ))}
