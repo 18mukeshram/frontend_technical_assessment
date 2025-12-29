@@ -1,22 +1,27 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import BaseNode from "./BaseNode";
 
 export default function TextNode({ id, data }) {
   const [text, setText] = useState(data?.text || "{{input}}");
+  const textareaRef = useRef(null);
+
+  // Auto-resize textarea
+  useEffect(() => {
+    if (!textareaRef.current) return;
+    textareaRef.current.style.height = "auto";
+    textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
+  }, [text]);
 
   return (
     <BaseNode title="Text" outputs={[{ id: `${id}-output`, top: "50%" }]}>
-      <label
-        className="node-label"
-        style={{ display: "flex", flexDirection: "column", gap: 4 }}
-      >
+      <label className="node-label">
         Text
-        <input
-          className="node-input"
-          type="text"
+        <textarea
+          ref={textareaRef}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          style={{ width: "100%" }}
+          rows={1}
+          className="node-input resize-none overflow-hidden"
         />
       </label>
     </BaseNode>
