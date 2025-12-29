@@ -16,3 +16,21 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# ===== Python =====
+venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+
+# ===== Node =====
+node_modules/
+
+# ===== Logs =====
+*.log
+
+# ===== OS / Editor =====
+.DS_Store
+.vscode/
+.idea/
