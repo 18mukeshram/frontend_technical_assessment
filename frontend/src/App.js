@@ -1,12 +1,14 @@
-import { PipelineToolbar } from './toolbar';
-import { PipelineUI } from './ui';
-import { SubmitButton } from './submit';
+import { PipelineToolbar } from "./toolbar";
+import { PipelineUI } from "./ui";
+import { SubmitButton } from "./submit";
 
 function App() {
   return (
-    <div>
+    <div className="h-full flex flex-col">
       <PipelineToolbar />
-      <PipelineUI />
+      <div className="flex-1 relative">
+        <PipelineUI />
+      </div>
       <SubmitButton />
     </div>
   );
