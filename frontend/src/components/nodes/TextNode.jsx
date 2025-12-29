@@ -5,14 +5,26 @@ import { extractVariables } from "./utils";
 export default function TextNode({ id, data }) {
   const [text, setText] = useState(data?.text || "{{input}}");
   const textareaRef = useRef(null);
+
   const variables = extractVariables(text);
 
-  // Auto-resize textarea
+  // Auto resize
   useEffect(() => {
     if (!textareaRef.current) return;
     textareaRef.current.style.height = "auto";
     textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
   }, [text]);
+
+  const handleChange = (e) => {
+    const value = e.target.value;
+    setText(value);
+
+    const vars = extractVariables(value);
+    data?.onChange?.({
+      text: value,
+      variables: vars,
+    });
+  };
 
   const inputHandles = variables.map((variable, index) => ({
     id: `${id}-${variable}`,
@@ -30,7 +42,7 @@ export default function TextNode({ id, data }) {
         <textarea
           ref={textareaRef}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={handleChange}
           rows={1}
           className="node-input resize-none overflow-hidden"
         />

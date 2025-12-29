@@ -61,8 +61,25 @@ export const PipelineUI = () => {
   } = useStore(selector, shallow);
 
   const getInitNodeData = (nodeID, type) => {
-    let nodeData = { id: nodeID, nodeType: `${type}` };
-    return nodeData;
+    return {
+      id: nodeID,
+      nodeType: `${type}`,
+      onChange: (updates) => {
+        useStore.setState((state) => ({
+          nodes: state.nodes.map((node) =>
+            node.id === nodeID
+              ? {
+                  ...node,
+                  data: {
+                    ...node.data,
+                    ...updates,
+                  },
+                }
+              : node
+          ),
+        }));
+      },
+    };
   };
 
   const onDrop = useCallback(
