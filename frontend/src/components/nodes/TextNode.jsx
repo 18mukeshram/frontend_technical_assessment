@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import BaseNode from "./BaseNode";
+import { extractVariables } from "./utils";
 
 export default function TextNode({ id, data }) {
   const [text, setText] = useState(data?.text || "{{input}}");
   const textareaRef = useRef(null);
+  const variables = extractVariables(text);
+  console.log("TextNode variables:", variables);
 
   // Auto-resize textarea
   useEffect(() => {
