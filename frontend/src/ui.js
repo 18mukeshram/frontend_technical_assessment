@@ -5,11 +5,12 @@
 import { useState, useRef, useCallback } from "react";
 import ReactFlow, { Controls, Background, MiniMap } from "reactflow";
 import NewInputNode from "./components/nodes/InputNode";
+import NewOutputNode from "./components/nodes/OutputNode";
 import { useStore } from "./store";
 import { shallow } from "zustand/shallow";
 // import { InputNode } from "./nodes/inputNode";
 import { LLMNode } from "./nodes/llmNode";
-import { OutputNode } from "./nodes/outputNode";
+// import { OutputNode } from "./nodes/outputNode";
 import { TextNode } from "./nodes/textNode";
 
 import "reactflow/dist/style.css";
@@ -19,7 +20,7 @@ const proOptions = { hideAttribution: true };
 const nodeTypes = {
   customInput: NewInputNode,
   llm: LLMNode,
-  customOutput: OutputNode,
+  customOutput: NewOutputNode,
   text: TextNode,
 };
 
